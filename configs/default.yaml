@@ -1,0 +1,26 @@
+# Default benchmark configuration. Override on the command line or with --config.
+seeds: [0, 1, 2, 3, 4]
+splits: [random, scaffold]
+device: cpu
+
+mlp:
+  hidden: [512, 256]
+  dropout: 0.3
+  lr: 0.001
+  weight_decay: 0.00001
+  batch_size: 128
+  max_epochs: 200
+  patience: 20
+
+ensemble_size: 5          # deep-ensemble members; member 0 doubles as the single MLP
+mc_dropout_samples: 50
+laplace_samples: 100
+
+logreg:
+  C: 0.1
+rf:
+  n_estimators: 500
+  min_samples_leaf: 1
+
+conformal_alpha: 0.1
+selective_coverages: [1.0, 0.9, 0.8, 0.7, 0.5]

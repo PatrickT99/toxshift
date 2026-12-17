@@ -1,0 +1,35 @@
+conformal_alpha: 0.1
+device: cpu
+ensemble_size: 5
+laplace_samples: 100
+logreg:
+  C: 0.1
+mc_dropout_samples: 50
+mlp:
+  batch_size: 128
+  dropout: 0.3
+  hidden:
+  - 512
+  - 256
+  lr: 0.001
+  max_epochs: 200
+  patience: 20
+  weight_decay: 1.0e-05
+rf:
+  min_samples_leaf: 1
+  n_estimators: 500
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+selective_coverages:
+- 1.0
+- 0.9
+- 0.8
+- 0.7
+- 0.5
+splits:
+- random
+- scaffold
